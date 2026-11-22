@@ -83,6 +83,7 @@ function harness({ finePointer = true } = {}) {
   }
   return {
     advance, cleanup, metric, contexts, foreground, background, extraCanvases, frames, timers, events, eventOptions, win,
+    symbols: load(path.join(heroDir, 'heroSymbols.ts')),
     get now() { return now }, get layoutReads() { return layoutReads },
     resetMetric() { for (const key in metric) metric[key] = 0 },
     setVisible(value) { observers[0].fn([{ isIntersecting: value }]) },
@@ -100,10 +101,10 @@ assert.equal(h.frames.size, 0, 'Offscreen hero never starts RAF')
 h.setVisible(true)
 h.resetMetric()
 for (let i = 1; i <= 180; i++) h.advance(i * 1000 / 60)
-assert.equal(h.frames.size, 1, 'Ambient wave animates without pointer movement')
-assert(h.metric.images > 0, 'Ambient wave renders cached symbols')
-assert([...h.contexts[0].painted.values()].some(mark => mark.sprite > 0), 'Wave replaces slashes with symbols')
-assert.equal(h.metric.strokes, 0, 'Wave never rasterizes new paths')
+assert.equal(h.frames.size, 1, 'Ambient ray animates without pointer movement')
+assert(h.metric.images > 0, 'Ambient ray renders cached symbols')
+assert([...h.contexts[0].painted.values()].some(mark => mark.sprite > 0), 'Ray replaces resting slashes with symbols')
+assert.equal(h.metric.strokes, 0, 'Ray never rasterizes new paths')
 h.resetMetric()
 const reads = h.layoutReads
 const symbols = new Set()
@@ -115,34 +116,47 @@ for (let i = 1; i <= 60; i++) {
   const mark = h.contexts[0].painted.get(near)
   if (mark) symbols.add(mark.sprite)
 }
-assert(symbols.size > 2, 'Actual pointer movement cycles through varied symbols')
-assert([...symbols].some(symbol => symbol >= 12), 'Pointer movement includes blank cells')
-assert(atlas.getContext('2d').strokeWidths.includes(2), 'Active symbols use a stronger 1 CSS pixel stroke')
+// The pointer draws a short ray through itself: each slash in it turns, step by step, from rest to the ray's lean.
+const { firstRaySymbol, rayGlyphCount } = h.symbols
+const fullTurn = firstRaySymbol + rayGlyphCount - 1
+assert(symbols.size > 2, 'Pointer movement turns the slash in steps')
+assert([...symbols].every(symbol => symbol >= firstRaySymbol), 'The pointer\'s ray uses ray slashes, never the random symbols')
+assert(symbols.has(fullTurn), 'Under the pointer the slash turns all the way to the ray\'s lean')
+assert(atlas.getContext('2d').strokeWidths.includes(2), 'Random symbols use a stronger 1 CSS pixel stroke')
+assert(atlas.getContext('2d').strokeWidths.includes(3.6), 'Ray slashes are drawn heavier, at 1.8 CSS pixels')
 assert.equal(h.layoutReads, reads, 'Pointer movement and frames do not read layout')
 assert.equal(h.metric.strokes, 0, 'Active animation uses cached sprites only')
-assert(h.metric.clearPixels < 60 * h.foreground.width * h.foreground.height * .08, 'Combined wave and pointer clear less than 8% of the surface per frame')
+assert(h.metric.clearPixels < 60 * h.foreground.width * h.foreground.height * .08, 'Combined ray and pointer clear less than 8% of the surface per frame')
 assert(h.contexts[0].painted.get(near).alpha > .95, 'Nearby symbols reach full blue contrast even on the left')
 const stoppedSprite = h.contexts[0].painted.get(near).sprite
+assert.equal(stoppedSprite, fullTurn, 'The slash is fully turned when movement stops')
 let previousAlpha = h.contexts[0].painted.get(near).alpha
-for (let i = 1; i <= 120; i++) {
+let previousSprite = stoppedSprite
+// With the harness's fixed random value the first ambient ray ends at about 3917ms and the next starts at about
+// 5957ms. The pointer's ray is released 220ms after the last real move and has settled by about 5750ms, so the loop
+// stops at 5800ms: the checks after it see the renderer at rest, before the next ray wakes it.
+for (let i = 1; i <= 108; i++) {
   // Repeated events at the same coordinates must not sustain the effect.
   h.events.get('pointermove')({ clientX: 104, clientY: 124 })
   h.advance(4000 + i * 1000 / 60)
   const mark = h.contexts[0].painted.get(near)
   if (mark && i > 8) {
     assert(mark.alpha <= previousAlpha + .001, 'Highlight eases out after movement stops')
-    assert.equal(mark.sprite, stoppedSprite, 'Symbols stop cycling while fading')
+    assert(mark.sprite <= previousSprite, 'The slash only turns back toward rest while fading')
+    assert(mark.sprite >= firstRaySymbol, 'A fading pointer ray never dissolves into random symbols')
   }
+  if (mark) previousSprite = mark.sprite
   previousAlpha = mark?.alpha || 0
 }
+assert.equal(previousSprite, firstRaySymbol, 'The slash turns all the way back before it disappears')
 assert.equal(h.contexts[0].painted.size, 0, 'Stationary pointer returns all marks to resting slashes')
-assert.equal(h.frames.size, 0, 'Renderer sleeps between waves after pointer easing')
-assert.equal(h.timers.size, 1, 'A single timer schedules the next wave')
-h.resetMetric(); h.advance(6500)
+assert.equal(h.frames.size, 0, 'Renderer sleeps between rays after pointer easing')
+assert.equal(h.timers.size, 1, 'A single timer schedules the next ray')
+h.resetMetric(); h.advance(5850)
 assert.equal(h.metric.images + h.metric.clears, 0, 'No drawing during the quiet interval')
 h.scroll({ top: -100 })
 assert.equal(h.frames.size, 0, 'Scrolling alone does not activate the effect')
-h.events.get('pointermove')({ clientX: 106, clientY: 24 }); h.advance(6516)
+h.events.get('pointermove')({ clientX: 106, clientY: 24 }); h.advance(5866)
 assert.equal(h.layoutReads, reads + 1, 'Next move refreshes scrolled bounds once')
 h.setReduced(true); assert.equal(h.frames.size + h.timers.size, 0)
 h.events.get('pointermove')({ clientX: 110, clientY: 24 })
@@ -171,24 +185,26 @@ for (const endEvent of ['pointerup', 'pointercancel']) {
   const touch = harness({ finePointer: false })
   touch.setVisible(true)
   touch.advance(16)
-  touch.advance(5200)
-  assert.equal(touch.frames.size, 0, 'Touch test starts between ambient waves')
+  // The first ambient ray is over by 4000ms and the next is due at about 5957ms: the contact and its fade fit between.
+  touch.advance(4000)
+  assert.equal(touch.frames.size, 0, 'Touch test starts between ambient rays')
   const contact = { pointerType: 'touch', isPrimary: true, clientX: 104, clientY: 124 }
   touch.events.get('pointerdown')({ ...contact, isPrimary: false })
   assert.equal(touch.frames.size, 0, 'Additional fingers do not start an effect')
   touch.events.get('pointerdown')(contact)
-  touch.advance(5216)
+  touch.advance(4016)
   assert(touch.contexts[0].painted.size > 0, 'Touch contact activates symbols without a fine pointer')
   for (let i = 1; i <= 12; i++) {
     touch.events.get('pointermove')({ ...contact, clientX: 104 + i % 2 })
-    touch.advance(5216 + i * 16)
+    touch.advance(4016 + i * 16)
   }
   const strongest = Math.max(...[...touch.contexts[0].painted.values()].map(mark => mark.alpha))
   touch.events.get(endEvent)(contact)
-  touch.advance(5440)
+  touch.advance(4240)
   assert(Math.max(...[...touch.contexts[0].painted.values()].map(mark => mark.alpha)) < strongest, `${endEvent} starts the fade`)
-  for (let time = 5456; time <= 7300; time += 16) touch.advance(time)
+  for (let time = 4256; time <= 5800; time += 16) touch.advance(time)
   assert.equal(touch.contexts[0].painted.size, 0, `${endEvent} restores resting slashes`)
+  assert.equal(touch.frames.size, 0, `${endEvent} lets the renderer sleep until the next ray`)
   for (const event of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
     assert.equal(touch.eventOptions.get(event).passive, true, `${event} allows native scrolling`)
   }
@@ -228,4 +244,4 @@ for (const density of [1, 1.5, 2, 3]) {
   assert.equal(fixedAtlas.getContext('2d').lineWidth / ratio, .75, 'Cached symbols keep thin strokes across displays')
 }
 fixed.cleanup(); fixed.assertClean()
-console.log('Renderer checks passed: ambient waves, mouse/touch interaction, touch release/cancellation, eased stop, sleep between waves, cached rendering, fixed size/density, theme, visibility and cleanup.')
+console.log('Renderer checks passed: ambient rays, the pointer\'s ray and its turn back to rest, touch release/cancellation, sleep between rays, cached rendering, fixed size/density, theme, visibility and cleanup.')

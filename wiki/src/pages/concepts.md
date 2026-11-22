@@ -1,11 +1,11 @@
 ---
 title: Core concepts
-description: "How XRAY/SPECTRE works: installations and ledgers, targets, records and states, human decisions, evidence, combining installations, safe writes and versions."
+description: "How XRAY/Spectre works: installations and ledgers, targets, records and states, human decisions, evidence, combining installations, safe writes and versions."
 ---
 
 # Core concepts
 
-XRAY/SPECTRE is a set of instructions for your coding agent, plus the Markdown records it keeps in your
+XRAY/Spectre is a set of instructions for your coding agent, plus the Markdown records it keeps in your
 repository. You describe a change; your agent plans it, implements it and records its checks; you
 decide. This page explains the ideas behind that, so you know what your agent writes, where, and
 what stays your decision.

@@ -1,6 +1,6 @@
 # Example repository
 
-A fictional `beacon-api` project with XRAY/SPECTRE installed: two accepted product changes, one
+A fictional `beacon-api` project with XRAY/Spectre installed: two accepted product changes, one
 implementation awaiting review, and one plan ready to start. This is a single application, so it
 has one target, `beacon-api`, named after its folder, with one sequence of implementation IDs. All records use local repository evidence.
 

@@ -33,7 +33,7 @@ Link.displayName = "Link"
 export * from "@rspress/core/theme-original"
 
 // The theme switch's sun and moon (Rspress's SwitchAppearance takes IconSun and IconMoon from this theme): the
-// XRAY/DESIGN kit's outline icons, Heroicons v2.2.0 (MIT, Copyright (c) Tailwind Labs, Inc.). The fill Rspress
+// XRAY/Design kit's outline icons, Heroicons v2.2.0 (MIT, Copyright (c) Tailwind Labs, Inc.). The fill Rspress
 // passes is ignored.
 const outlineIcon = (body: string) => {
   const Icon = ({ className }: { className?: string }) =>

@@ -3,20 +3,20 @@
 Open the repository in your coding agent and send:
 
 ```text wrapCode
-Read https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md completely and install XRAY/SPECTRE in this repository.
+Read https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md completely and install XRAY/Spectre in this repository.
 ```
 
 The agent installs the exact protocol bytes it read, decides whether the repository is a single
 project or a monorepo, extracts runtime rules/templates, and validates the accepted installation
 record. It changes tracking files
-and the `AGENTS.md` pointer, not product source. XRAY/SPECTRE 1.0.0 is current; existing
+and the `AGENTS.md` pointer, not product source. XRAY/Spectre 1.0.0 is current; existing
 installations keep their installed bytes until explicitly upgraded.
 
 ## Where it installs
 
 By default the agent installs into the repository root: `SPECTRE.md`, `AGENTS.md` and
 `.agents/spectre/` go there. To install into one project of a monorepo instead, name its folder in
-the prompt, for example "…and install XRAY/SPECTRE in ./services/api/". A repository can hold several
+the prompt, for example "…and install XRAY/Spectre in ./services/api/". A repository can hold several
 installations, each fully independent, and no target of one may include another's folder. To combine
 installations later or move a target out, use `Spectre absorb` and `Spectre detach`
 ([core concepts](./concepts#combine-and-split-installations)).
@@ -41,7 +41,7 @@ messages do not start tracking; there is no global mode.
 
 ## Your own slash command
 
-XRAY/SPECTRE never creates or manages slash commands. If you want one, create it in your agent's
+XRAY/Spectre never creates or manages slash commands. If you want one, create it in your agent's
 command format with a body that only says to read `.agents/spectre/ROUTER.md` and treat the text
 after the command as the request. Typing `/spectre` (or `$spectre`) then counts as a SPECTRE
 mention. See [custom slash commands](./commands#custom-slash-commands).

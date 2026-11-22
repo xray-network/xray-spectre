@@ -9,8 +9,10 @@ export default defineConfig({
   siteOrigin: "https://wiki.xraynetwork.io",
   icon: "/xray-x.svg",
   themeDir: "src/theme",
-  title: "XRAY/SPECTRE",
-  logo: "/xray-logo.svg",
+  title: "XRAY/Spectre",
+  // The XRAY wordmark in each theme's text color (black on light, white on dark) with its orange ray; the product
+  // name follows it inside the logo box (src/theme/NavTitle.tsx), so the logo and the name are one unit.
+  logo: { light: "/xray-logo-light.svg", dark: "/xray-logo-dark.svg" },
   logoText: "Spectre",
   description: "Evidence-backed implementation protocol for humans and coding agents.",
   i18nSource: source => ({
@@ -19,11 +21,12 @@ export default defineConfig({
   }),
   head: [
     ["meta", { property: "og:type", content: "website" }],
-    ["meta", { property: "og:title", content: "XRAY/SPECTRE — Every change leaves a trace" }],
+    ["meta", { property: "og:title", content: "XRAY/Spectre — Every change leaves a trace" }],
     ["meta", { property: "og:description", content: "Evidence-backed implementation protocol for humans and coding agents." }],
     ["meta", { property: "og:image", content: "https://wiki.xraynetwork.io/spectre/og.png" }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:image", content: "https://wiki.xraynetwork.io/spectre/og.png" }]
+    ["meta", { name: "twitter:image", content: "https://wiki.xraynetwork.io/spectre/og.png" }],
+    ["link", { rel: "apple-touch-icon", href: "/spectre/xray-icon-180.png" }]
   ],
   route: { cleanUrls: true },
   markdown: { remarkPlugins: [remarkOutlineHeadings] },

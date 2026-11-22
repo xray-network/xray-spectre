@@ -1,4 +1,4 @@
-# XRAY/SPECTRE
+# XRAY/Spectre
 
 **Specification · Planning · Evidence · Change · Traceability · Review · Execution**
 

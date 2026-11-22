@@ -279,7 +279,7 @@ together need one written proof or reason that covers all of them.
 
 ## Custom slash commands
 
-XRAY/SPECTRE installs no slash command: natural language reaches it through the `AGENTS.md`
+XRAY/Spectre installs no slash command: natural language reaches it through the `AGENTS.md`
 pointer. If you want one, create it in your agent's command format, with a body that only says to
 read `.agents/spectre/ROUTER.md` and treat the text after the command as the request. Typing
 `/spectre` or `$spectre` then counts as a SPECTRE mention. These files are yours; no operation reads,

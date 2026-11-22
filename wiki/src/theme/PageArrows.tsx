@@ -30,7 +30,7 @@ function usePageNeighbours(): { prevPage: Page | null; nextPage: Page | null } {
 const isEditable = (target: EventTarget | null) =>
   target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])"))
 
-// The arrows of the XRAY/DESIGN kit (Heroicons v2.2.0, MIT, Copyright (c) Tailwind Labs, Inc.), outline.
+// The arrows of the XRAY/Design kit (Heroicons v2.2.0, MIT, Copyright (c) Tailwind Labs, Inc.), outline.
 const ARROWS: Record<Direction, string> = {
   previous: "M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18",
   next: "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3",

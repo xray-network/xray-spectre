@@ -174,11 +174,11 @@ html .rp-doc-layout__doc-container .rp-doc {
   }
 }
 
-/* The logo: the XRAY wordmark with its orange ray (an image, 146 units tall: the ray rises from the baseline after the
-   Y to a tip 52 above the letters; the letters fill the bottom 94), then the product name as text inside the same logo
-   box (NavTitle.tsx), so they are one unit. The box is a flex row aligned on baselines (the image offers its bottom
-   edge, the wordmark's baseline), then the name rises so its capitals are centered on the XRAY letters: by half the
-   letters' height (94 of the image's 146 units) less half its cap height (.705em). Line height 1. */
+/* The logo: the XRAY wordmark, black on light and white on dark, with its orange ray (an image per theme, 146 units
+   tall: the ray starts on the Y's right side and rises from the baseline to a tip 52 above the letters; the letters
+   fill the bottom 94), then the product name as text inside the same logo box (NavTitle.tsx), so they are one unit.
+   The image ends on the ray's edge and the name starts there: there is no space around the ray. The box is a flex row
+   aligned on baselines: the image offers its bottom edge, the wordmark's baseline, and the name sits on it. */
 html .rp-nav__title__link {
   min-height: 44px;
   gap: 0;
@@ -207,12 +207,10 @@ html .rp-nav__title__logo-image {
 }
 
 html .rp-nav__title__suffix {
-  position: relative;
-  top: calc(.3525em - var(--wiki-logo-h) * 47 / 146); /* capitals centered on the XRAY letters */
-  margin-left: 3px; /* clear of the ray's edge */
+  margin-left: 0; /* the name starts on the ray's own edge */
   color: var(--xr-fg);
-  font: 800 16px/1 var(--xr-font-sans);
-  letter-spacing: normal;
+  font: 650 calc(var(--wiki-logo-h) * 17 / 23)/1 var(--xr-font-sans); /* 17px beside the 23px logo */
+  letter-spacing: -.01em;
   white-space: nowrap;
 }
 
@@ -332,14 +330,13 @@ html .rp-outline .rp-toc-item__text {
 
 html .rp-doc :where(h1, h2, h3):not(:where(.rp-not-doc *)) {
   color: var(--xr-fg);
-  font-weight: 600;
-  letter-spacing: -.025em;
+  font-weight: 650;
+  letter-spacing: -.03em;
 }
 
 html .rp-doc :where(h1):not(:where(.rp-not-doc *)) {
   font-size: 36px;
-  line-height: 1.15;
-  letter-spacing: -.035em;
+  line-height: 1.1;
 }
 
 html .rp-doc :where(h2):not(:where(.rp-not-doc *)) {
@@ -660,9 +657,9 @@ html .rp-doc-layout__container:has(.spectre-home) > .rp-doc-layout__outline-plac
   margin: 0 0 24px;
   color: var(--rp-c-text-0);
   font-size: clamp(40px, 5.6cqi, 64px);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -.04em;
+  font-weight: 700;
+  line-height: .9;
+  letter-spacing: -.055em;
   text-wrap: balance;
 }
 
@@ -859,7 +856,7 @@ html .rp-doc-layout__container:has(.spectre-home) > .rp-doc-layout__outline-plac
   font-size: clamp(26px, 2.6vw, 34px);
   line-height: 1.2;
   letter-spacing: -.03em;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .spectre-section-heading .spectre-eyebrow + h2 {
@@ -1711,7 +1708,7 @@ html .spectre-home .spectre-flow > li::before {
 }
 
 html .spectre-home .spectre-flow > .spectre-flow__unnumbered::before {
-  /* Academic cap from XRAY/DESIGN and Heroicons v2.2.0 (MIT, Copyright (c) Tailwind Labs, Inc.). */
+  /* Academic cap from XRAY/Design and Heroicons v2.2.0 (MIT, Copyright (c) Tailwind Labs, Inc.). */
   --review-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5'/%3E%3C/svg%3E");
   content: "";
   top: 1px;

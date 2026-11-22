@@ -1,11 +1,11 @@
 ---
 title: License
-description: "XRAY/SPECTRE is released under the MIT License."
+description: "XRAY/Spectre is released under the MIT License."
 ---
 
 # License
 
-XRAY/SPECTRE is released under the MIT License: you may use, copy, change and ship it, in your own and in
+XRAY/Spectre is released under the MIT License: you may use, copy, change and ship it, in your own and in
 commercial projects, as long as the copyright notice and this license stay with it. It comes with no warranty. The same text is in the repository's `LICENSE` file.
 
 ```text
