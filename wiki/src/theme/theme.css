@@ -186,6 +186,11 @@ html .rp-nav__title__link {
   line-height: 1;
 }
 
+/* The logo does not dim under the pointer: it is the mark, not a control that needs a hover state. */
+html .rp-nav__title__link:hover {
+  opacity: 1;
+}
+
 html .rp-nav__title__logo {
   --wiki-logo-h: 23px;
   position: relative;
@@ -1763,4 +1768,106 @@ html .spectre-home .spectre-flow__result {
 html .spectre-home .spectre-flow__unnumbered .spectre-flow__result {
   margin-top: 4px;
   font-size: 14px;
+}
+
+/* The top bar's left side never gives way: the logo and "Back to Wiki" keep their width and stay on one line, and
+   the links on the right go first (below 1000px). */
+html .rp-nav__left {
+  flex: none;
+}
+
+html .rp-nav-menu--left .rp-nav-menu__item__container {
+  white-space: nowrap;
+}
+
+/* Previous / next arrows on the right of the page title (PageArrows). The title keeps clear of them. */
+html .rp-doc-layout__doc-container {
+  position: relative;
+}
+
+html .wiki-page-arrows {
+  position: absolute;
+  top: 66px; /* centered on the title's first line */
+  right: var(--rp-content-padding-x, 0px); /* flush with the content's right edge, not the container's */
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+}
+
+html .wiki-page-arrow {
+  display: flex;
+}
+
+/* Bordered ghost buttons, wider than tall: easier to hit. */
+html .wiki-page-arrow__button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 32px;
+  border: 1px solid var(--xr-border);
+  border-radius: var(--xr-radius);
+  background: transparent;
+  color: var(--xr-fg);
+  text-decoration: none;
+  transition: background-color .12s var(--xr-ease), border-color .12s var(--xr-ease);
+}
+
+html .wiki-page-arrow__button:hover {
+  border-color: var(--xr-border-strong);
+  background: var(--xr-hover);
+}
+
+html .wiki-page-arrow__button:focus-visible {
+  outline: 2px solid var(--xr-focus);
+  outline-offset: 2px;
+}
+
+html .wiki-page-arrow__button svg {
+  width: 16px;
+  height: 16px;
+}
+
+html .wiki-page-arrow[data-disabled] {
+  opacity: .35;
+  pointer-events: none;
+}
+
+html .rp-doc-layout__doc-container:has(.wiki-page-arrows) .rp-doc > h1:first-child {
+  padding-right: 116px;
+}
+
+/* Not on pages with a hero instead of a title. */
+html .rp-doc-layout__doc-container:has(.spectre-home) .wiki-page-arrows {
+  display: none;
+}
+
+/* The install prompt is a step of its own: the same orange marker as the numbered steps, with the install icon. */
+.spectre-install {
+  --flow-marker-size: clamp(36px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: var(--flow-marker-size) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--xr-border);
+}
+
+.spectre-install-mark {
+  display: grid;
+  width: var(--flow-marker-size);
+  height: var(--flow-marker-size);
+  place-items: center;
+  border-radius: var(--xr-radius);
+  background: var(--xr-brand);
+  color: var(--xr-on-action);
+}
+
+.spectre-install-mark > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.spectre-install .rp-codeblock {
+  margin: 0;
 }
