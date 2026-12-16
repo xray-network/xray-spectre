@@ -119,7 +119,7 @@ npm run build
 release structure, selective runtime dependencies, table escaping and rejection of
 malformed/contradictory releases. These checks do not implement
 the planned SPECTRE tool (§16 of the protocol). `npm run dev` starts documentation;
-`npm run deploy` builds and deploys the `wiki-spectre-docs` Cloudflare Worker.
+`npm run deploy` builds and deploys the `wiki-xray-spectre-docs` Cloudflare Worker.
 
 ## License
 

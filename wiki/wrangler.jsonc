@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "wiki-spectre-docs",
+  "name": "wiki-xray-spectre-docs",
   "compatibility_date": "2026-09-02",
   "assets": {
     "directory": "./build",
