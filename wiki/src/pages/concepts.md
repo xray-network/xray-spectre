@@ -168,4 +168,4 @@ An installation keeps its installed protocol until you ask for `Spectre upgrade`
 the latest protocol and rewrites live records to its formats; archived records are never rewritten.
 Commit first: version control is how you roll back. See [versioning](./versioning).
 
-[Continue to the command reference →](./commands)
+[Continue to the command reference <span class="wiki-inline-right" aria-hidden="true"></span>](./commands)

@@ -94,4 +94,4 @@ Archived records are never rewritten; record files from earlier layouts move int
 one. Review checkpoints must be refreshed after an upgrade. See
 [versioning](./versioning#upgrading).
 
-[Continue to core concepts →](./concepts)
+[Continue to core concepts <span class="wiki-inline-right" aria-hidden="true"></span>](./concepts)

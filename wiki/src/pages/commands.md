@@ -189,7 +189,7 @@ Change the setup itself. Each runs on its own, never inside a queue; commit firs
 <p class="spectre-command__label">Examples</p>
 <pre><code>Spectre absorb ./mobile/</code></pre>
 <p class="spectre-command__label">You get</p>
-<p>One installation, with the ID map (<code>app/0003</code> → <code>mobile-app/0003</code>) recorded in both ledgers and logs.</p>
+<p>One installation, with the ID map (<code>app/0003</code> <span class="wiki-inline-right" role="img" aria-label="to"></span> <code>mobile-app/0003</code>) recorded in both ledgers and logs.</p>
 </div>
 </details>
 <details class="spectre-fields__row" id="detach">
@@ -285,4 +285,4 @@ read `.agents/spectre/ROUTER.md` and treat the text after the command as the req
 `/spectre` or `$spectre` then counts as a SPECTRE mention. These files are yours; no operation reads,
 writes or removes them.
 
-[Continue to the example repository →](./example)
+[Continue to the example repository <span class="wiki-inline-right" aria-hidden="true"></span>](./example)
