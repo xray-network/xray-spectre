@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "packageManager": "npm@10.8.2",
+  "homepage": "https://wiki.xraynetwork.io/developers/xray-spectre/",
   "scripts": {
     "protocol:publish": "node scripts/publish-protocol.mjs",
     "check:protocol": "node scripts/check-protocol.mjs",

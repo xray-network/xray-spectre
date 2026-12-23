@@ -364,10 +364,10 @@ installations or split one, use `absorb` and `detach` (§9), not a second instal
 Default installation prompt:
 
 ```text
-Read https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md completely and install SPECTRE in this repository.
+Read https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md completely and install SPECTRE in this repository.
 ```
 
-Only the latest protocol is published, at `https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md`;
+Only the latest protocol is published, at `https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md`;
 earlier versions are not kept. Require `Protocol-ID: xray/spectre` and a `Protocol-Version` line.
 Install the exact bytes that were read, derive every runtime file, template, and bootstrap record
 from those same bytes, and report the installed Protocol-Version and SHA-256 on completion. A
@@ -380,7 +380,7 @@ To download the protocol manually, run from the installation root:
 ```sh
 mkdir -p .agents/spectre/runtime
 curl -fsSLo .agents/spectre/runtime/SPECTRE-PROTOCOL.md \
-  https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md
+  https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md
 ```
 
 Then prompt a coding agent:
@@ -2308,7 +2308,7 @@ published protocol. It is a human-ordered override (commands/override.md) whose 
 generated files and every live SPECTRE file. It is standalone, never a queue item or implicit sync,
 and only the current human may order it.
 
-1. Fetch `https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md` completely, or use a protocol file
+1. Fetch `https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md` completely, or use a protocol file
    the human supplies, and require `Protocol-ID: xray/spectre` and a `Protocol-Version` line. If its
    SHA-256 equals both the installed protocol's and the ledger's Protocol-SHA256, report that the
    installation is current and stop. The same Protocol-Version with a different SHA-256 still

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
-export const installationPrompt = "Read https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md completely and install XRAY/Spectre in this repository."
+export const installationPrompt = "Read https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md completely and install XRAY/Spectre in this repository."
 
 /** Copies the installation prompt. The hero uses the primary variant with its own label. */
 export function CopyPromptButton({ variant = "secondary", label: idleLabel = "Copy prompt" }: { variant?: "primary" | "secondary"; label?: string }) {

@@ -215,7 +215,7 @@ export function verifyRelease(source) {
     "Targets: [", "live section", "Preserve all PLANNED, REVIEW and terminal records", "rewrite historical evidence",
     "Standard-ID", "Standard-Version", "Canonical-URL", "Runtime-Version", "-Schema-Version", "Archive-Version",
     "-Workflow-Version", "Implementation-Version", "Result-Version", "Provider-Capture-Version",
-    "Status-Template-Version", "/spectre/protocol/v", "upgrade <version>", "intervening release",
+    "Status-Template-Version", "/spectre/protocol/v", "/developers/xray-spectre/protocol/v", "upgrade <version>", "intervening release",
     "#### Provider archive", "archive providers", "host add", "host remove", "Optional host adapters", "flat mode", "nested mode", "Storage-Mode", "Spectre target move", "Spectre target retire", "Spectre target reactivate", "`target move", "`target retire", "commands/check.md", "commands/target.md", "Archive manifest", "### Resolving archived records", "archive indexes"]) {
     assert.ok(!source.includes(oldRule), `contradictory legacy rule: ${oldRule}`)
   }

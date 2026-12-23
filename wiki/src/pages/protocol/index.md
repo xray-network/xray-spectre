@@ -1,14 +1,14 @@
 # Releases
 
 Only the latest protocol is published, at
-<a href="/spectre/SPECTRE-PROTOCOL.md"><code>/spectre/SPECTRE-PROTOCOL.md</code></a>; earlier versions
+<a href="/developers/xray-spectre/SPECTRE-PROTOCOL.md"><code>/developers/xray-spectre/SPECTRE-PROTOCOL.md</code></a>; earlier versions
 are not kept. The protocol may be updated under the same version, and its SHA-256 identifies the
 exact bytes. Installed copies keep their own bytes until an explicit `Spectre upgrade` brings them
 to the latest. See [versioning](../versioning).
 
 ## 1.0.0
 
-- <a href="/spectre/SPECTRE-PROTOCOL.md">Read or download <code>SPECTRE-PROTOCOL.md</code></a>
+- <a href="/developers/xray-spectre/SPECTRE-PROTOCOL.md">Read or download <code>SPECTRE-PROTOCOL.md</code></a>
 
 The first public release.
 

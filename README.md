@@ -17,15 +17,15 @@ workflows require a SPECTRE mention; unrelated work stays outside tracking. No a
 
 ## Published resources
 
-- [Documentation](https://wiki.xraynetwork.io/spectre/)
-- [Protocol](https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md) — latest version; earlier versions are not kept
+- [Documentation](https://wiki.xraynetwork.io/developers/xray-spectre/)
+- [Protocol](https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md) — latest version; earlier versions are not kept
 
 ## Install
 
 Ask a coding agent:
 
 ```text
-Read https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md completely and install SPECTRE in this repository.
+Read https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md completely and install SPECTRE in this repository.
 ```
 
 The installer installs the exact protocol bytes it read, extracts its runtime/templates, and
@@ -98,7 +98,7 @@ rewrites their format, never their artifacts.
 ## Source and validation
 
 `protocol/SPECTRE-PROTOCOL.md` is the only source; it carries `Protocol-ID` and `Protocol-Version`,
-and earlier versions are not kept. The wiki build publishes it as `/spectre/SPECTRE-PROTOCOL.md`.
+and earlier versions are not kept. The wiki build publishes it as `/developers/xray-spectre/SPECTRE-PROTOCOL.md`.
 The protocol's marked sections define all 25 runtime modules and three canonical templates; adopters
 extract them verbatim, never maintain independent summaries. Protocol enhancements are planned
 and tracked through this repository’s SPECTRE records.

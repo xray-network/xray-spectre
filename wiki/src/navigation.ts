@@ -8,16 +8,28 @@ export const documentationSections = [
     paths: ["/", "/installation", "/concepts", "/commands", "/example", "/versioning", "/protocol", "/license"],
     icon: "M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9",
     sidebar: [
-      { sectionHeaderText: "Get started" },
-      { text: "Overview", link: "/" },
-      { text: "Installation", link: "/installation" },
-      { text: "Core concepts", link: "/concepts" },
-      { sectionHeaderText: "Reference" },
-      { text: "Commands", link: "/commands" },
-      { text: "Example repository", link: "/example" },
-      { text: "Versioning", link: "/versioning" },
-      { text: "Releases", link: "/protocol/" },
-      { text: "License", link: "/license" },
+      {
+        text: "Get started",
+        collapsible: true,
+        collapsed: false,
+        items: [
+          { text: "Overview", link: "/" },
+          { text: "Installation", link: "/installation" },
+          { text: "Core concepts", link: "/concepts" },
+        ],
+      },
+      {
+        text: "Reference",
+        collapsible: true,
+        collapsed: true,
+        items: [
+          { text: "Commands", link: "/commands" },
+          { text: "Example repository", link: "/example" },
+          { text: "Versioning", link: "/versioning" },
+          { text: "Releases", link: "/protocol/" },
+          { text: "License", link: "/license" },
+        ],
+      },
     ]
   }
 ] satisfies { text: string; href: string; paths: string[]; icon: string; sidebar: Sidebar[string] }[]

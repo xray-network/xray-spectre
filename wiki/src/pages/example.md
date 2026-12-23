@@ -107,3 +107,21 @@ provider. In this example, the live implementation `cardano-lib-typescript/0029`
 ```
 
 Use `Spectre status uplc --archived` to see which archived implementations pinned each capture.
+
+## List changes awaiting review
+
+Spectre stores the current implementation ledger in `SPECTRE.md`. This read-only Node.js example prints the ID and title of each row in the `REVIEW` state.
+
+```js title="Node.js" wrapCode
+import { readFile } from "node:fs/promises"
+
+const ledger = await readFile("SPECTRE.md", "utf8")
+const rows = ledger.split("\n").filter(line => line.startsWith("|"))
+
+for (const row of rows) {
+  const [, id, title, , state] = row.split("|").map(cell => cell.trim())
+  if (state === "`REVIEW`") console.log(id, title)
+}
+```
+
+Save the script as `reviews.mjs` and run `node reviews.mjs` from the repository root.

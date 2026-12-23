@@ -100,7 +100,7 @@ const corruptions = [
   ["archive force returns to help", text => text.replace("| `Spectre archive [scope]` |", "| `Spectre archive [scope] --force` |")],
   ["protocol ID is renamed back to standard", text => text.replace("Protocol-ID: xray/spectre", "Standard-ID: xray/spectre")],
   ["missing protocol version", text => text.replace("Protocol-Version: 1.0.0\n", "")],
-  ["versioned release URL returns", text => text.replace("https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md completely", "https://wiki.xraynetwork.io/spectre/protocol/v1.0.0/SPECTRE-PROTOCOL.md completely")],
+  ["versioned release URL returns", text => text.replace("https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md completely", "https://wiki.xraynetwork.io/developers/xray-spectre/protocol/v1.0.0/SPECTRE-PROTOCOL.md completely")],
   ["raw pipe inside a protocol table", text => text.replace("| `REVIEW` | Work is implemented", "| `REVIEW` | Work|is implemented")],
 ]
 for (const [name, mutate] of corruptions) {

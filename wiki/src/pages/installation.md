@@ -3,7 +3,7 @@
 Open the repository in your coding agent and send:
 
 ```text wrapCode
-Read https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md completely and install XRAY/Spectre in this repository.
+Read https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md completely and install XRAY/Spectre in this repository.
 ```
 
 The agent installs the exact protocol bytes it read, decides whether the repository is a single
@@ -79,7 +79,7 @@ copy, run from the installation root (the repository root by default):
 ```sh
 mkdir -p .agents/spectre/runtime
 curl -fsSLo .agents/spectre/runtime/SPECTRE-PROTOCOL.md \
-  https://wiki.xraynetwork.io/spectre/SPECTRE-PROTOCOL.md
+  https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md
 ```
 
 Then ask the agent to read the file completely and perform its installation procedure. Reinstalling

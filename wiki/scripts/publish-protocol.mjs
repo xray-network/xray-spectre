@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm } from "node:fs/promises"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
-// Only the latest protocol is published, at /spectre/SPECTRE-PROTOCOL.md. Earlier versions are not kept.
+// Only the latest protocol is published, at /developers/xray-spectre/SPECTRE-PROTOCOL.md. Earlier versions are not kept.
 const scriptDirectory = dirname(fileURLToPath(import.meta.url))
 const repositoryRoot = resolve(scriptDirectory, "../..")
 const protocolPath = join(repositoryRoot, "protocol/SPECTRE-PROTOCOL.md")
