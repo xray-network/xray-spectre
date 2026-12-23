@@ -58,3 +58,4 @@ export const IconMoon = outlineIcon('<path d="M21.752 15.002A9.72 9.72 0 0 1 18 
 export { HeroArtwork } from "./hero/HeroArtwork"
 export { HeroDiagram } from "./hero/HeroDiagram"
 export { CopyPromptButton, installationPrompt } from "./CopyPromptButton"
+export { SwitchAppearance } from "./SwitchAppearance"
