@@ -54,6 +54,13 @@ test("table rows split on unescaped separators and unescape literal pipes", () =
 })
 
 const corruptions = [
+  ["blanket sibling capture requirement", text => text.replace("### Installation boundary",
+    "### Installation boundary\n\nAnything an implementation uses from another project, including a sibling project, enters as provider evidence.")],
+  ["loss of project authority over execution", text => text.replace("The project governs how it builds, runs and tests its software.", "")],
+  ["missing distinction between execution and normative inputs", text => text.replace("does not by itself make", "always makes")],
+  ["missing provider pin for external requirements", text => text.replace("a pinned provider capture, including", "an unpinned reference, including")],
+  ["validation allows symlink escapes", text => text.replace("Resolve symbolic links before checking", "Ignore symbolic links when checking")],
+  ["validation broadens mandatory captures", text => text.replace("Require provider captures only for external material used as", "Require provider captures for every dependency or")],
   ["inconsistent canonical table columns", text => text.replace("| `repository` | Repository | `./` | `ACTIVE` | Repository governance bootstrap |", "| `repository` | Repository | `./` | `ACTIVE` |")],
   ["source relocation rules disappear from implementation", text => text.replace("### Declared source relocation", "### Untracked folder moves")],
   ["publication order disappears", text => text.replace("### Publication order", "### Unspecified writes")],
@@ -99,7 +106,7 @@ const corruptions = [
   ["legacy aliases return", text => `${text}\n\`vacuum\` means ordinary \`sync\`.\n`],
   ["archive force returns to help", text => text.replace("| `Spectre archive [scope]` |", "| `Spectre archive [scope] --force` |")],
   ["protocol ID is renamed back to standard", text => text.replace("Protocol-ID: xray/spectre", "Standard-ID: xray/spectre")],
-  ["missing protocol version", text => text.replace("Protocol-Version: 1.0.0\n", "")],
+  ["missing protocol version", text => text.replace(/^Protocol-Version: \d+\.\d+\.\d+\n/m, "")],
   ["versioned release URL returns", text => text.replace("https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md completely", "https://wiki.xraynetwork.io/developers/xray-spectre/protocol/v1.0.0/SPECTRE-PROTOCOL.md completely")],
   ["raw pipe inside a protocol table", text => text.replace("| `REVIEW` | Work is implemented", "| `REVIEW` | Work|is implemented")],
 ]

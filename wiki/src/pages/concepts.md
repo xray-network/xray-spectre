@@ -101,25 +101,30 @@ those exact bytes: if the result changes later, it needs a new decision. See
 
 ## Evidence
 
-Each plan declares what it relies on:
+A **normative input** defines what the implementation must do or how to judge its correctness.
+Use these inputs to choose the plan's evidence mode.
 
 | Mode | The plan relies on |
 | --- | --- |
 | `LOCAL` | The repository's own requirements and code |
-| `DIRECT` | Captured evidence from outside the repository |
+| `DIRECT` | Captured external material that defines requirements |
 | `DERIVED` | Accepted results of earlier records |
 | `HYBRID` | Both captured evidence and accepted results |
 
-Outside evidence, such as an upstream repository, a specification or another project's interface,
-enters as a **provider**: a guide describing the source, plus numbered **captures**, each a frozen
-snapshot with a summary of what changed. Plans pin an exact capture and its hashes, never a branch
-or "latest". In `SPECTRE.md`, each provider has its own subsection with a guide link and a row for
+Suppose your project requires a client to reject an invalid origin. You can run that check with
+a locally linked library and record the result in a `LOCAL` implementation. If another project's
+specification defines which origins to reject, pin the relevant part of that specification as
+provider evidence. This applies even when both projects share a repository.
+
+A **provider** has a guide describing the source and numbered **captures**. Each capture freezes
+the selected evidence and summarizes what changed. Plans pin an exact capture and its hashes.
+In `SPECTRE.md`, each provider has its own subsection with a guide link and a row for
 every numbered capture. Each row shows the UTC capture date, upstream identity, snapshot and
 summary links, and the live implementations that pin that capture. The highest capture ID is the
 latest. `Spectre status <provider> --archived` lists archived consumers by capture.
 
-Records stay within their installation. Evidence from another project, including a sibling in the
-same monorepo, enters through a provider capture.
+SPECTRE records, captured evidence, local references and target paths stay inside the installation.
+A symbolic link in a record must resolve inside that boundary.
 
 ## Combine and split installations
 

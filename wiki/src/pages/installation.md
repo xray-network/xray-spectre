@@ -8,9 +8,8 @@ Read https://wiki.xraynetwork.io/developers/xray-spectre/SPECTRE-PROTOCOL.md com
 
 The agent installs the exact protocol bytes it read, decides whether the repository is a single
 project or a monorepo, extracts runtime rules/templates, and validates the accepted installation
-record. It changes tracking files
-and the `AGENTS.md` pointer, not product source. XRAY/Spectre 1.0.0 is current; existing
-installations keep their installed bytes until explicitly upgraded.
+record. It writes the tracking files and the `AGENTS.md` pointer. Product source stays unchanged.
+XRAY/Spectre 1.0.1 is current. Existing installations keep their installed bytes until explicitly upgraded.
 
 ## Where it installs
 

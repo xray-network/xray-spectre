@@ -48,7 +48,7 @@ This is the complete text of the example's repository-root ledger. Its links are
 ```markdown
 # SPECTRE implementations
 
-Protocol-Version: 1.0.0
+Protocol-Version: 1.0.1
 Protocol-SHA256: <SHA-256 of the installed protocol>
 Protocol: [.agents/spectre/runtime/SPECTRE-PROTOCOL.md](.agents/spectre/runtime/SPECTRE-PROTOCOL.md)
 

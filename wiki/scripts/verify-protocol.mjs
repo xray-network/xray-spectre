@@ -89,6 +89,8 @@ export function verifyRelease(source) {
       "### Archive record-set selectors", "never gets", "never expand or silently", "commands/decide.md",
       "`api/0004@3f9a1c0b7d2e`, alone or in a comma-separated list"]],
     ["references.md", ["### Installation boundary", "### Target identity and current paths",
+      "The project governs how it builds, runs and tests its software",
+      "symbolic links that resolve outside it",
       "### Current inputs and historical source locations", "A nested\ninstallation's folder belongs to it alone",
       "folder, `__archive/<archive-id>/`", "one subsection per live provider and one row per published capture"]],
     ["history.md", ["### Immovable evidence", "### Archives", "A record or capture resolves by its qualified ID",
@@ -134,7 +136,8 @@ export function verifyRelease(source) {
     ["commands/recall.md", ["### Recall", "It is read-only", "Cite every statement"]],
     ["commands/status.md", ["### Status and listing", "Parse `status [scope] [state] [--archived]`", "read-only",
       "list archived consumers per capture"]],
-    ["validation.md", ["## 13. Validation invariants", "recorded digests match its\n    current result bytes", "37. Publication:", "38. Sync:", "39. Targets:"]],
+    ["validation.md", ["## 13. Validation invariants", "Resolve symbolic links before checking containment",
+      "Require provider captures only for external material used as a normative input", "recorded digests match its\n    current result bytes", "37. Publication:", "38. Sync:", "39. Targets:"]],
     ["validation-full.md", ["1. Runtime: all 23 modules", "Three canonical templates exist", "29. Archives:", "32. Relocation:"]]
   ])
   // These phrases identify normative rules in the selectively loaded module, not just elsewhere
@@ -142,6 +145,12 @@ export function verifyRelease(source) {
   for (const [name, rules] of requirements) {
     for (const rule of rules) requireText(runtime.get(name), rule, name)
   }
+  for (const name of ["commands/plan.md", "commands/implement.md", "commands/revise.md"]) {
+    requireText(runtime.get(name), "Using a dependency to build, run or test the project does not by itself make that dependency a normative input", name)
+    requireText(runtime.get(name), "External material used as a normative input requires a pinned provider capture", name)
+  }
+  assert.doesNotMatch(flat(source), /anything (?:an implementation uses )?from another project, including a sibling/i,
+    "provider capture depends on the role of the material")
   for (const name of moduleNames.filter(name => name !== "core.md" && name !== "queues.md")) {
     assert.ok(!runtime.get(name).includes("### Human checkpoints and bounded replies"), `${name} duplicates checkpoint rules`)
   }

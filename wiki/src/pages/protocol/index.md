@@ -6,9 +6,19 @@ are not kept. The protocol may be updated under the same version, and its SHA-25
 exact bytes. Installed copies keep their own bytes until an explicit `Spectre upgrade` brings them
 to the latest. See [versioning](../versioning).
 
-## 1.0.0
+## 1.0.1
 
 - <a href="/developers/xray-spectre/SPECTRE-PROTOCOL.md">Read or download <code>SPECTRE-PROTOCOL.md</code></a>
+
+Plans now distinguish the sources that define required behavior from the environment used to
+check it. A project can test a local requirement against a linked library and keep its plan
+`LOCAL`. If an external specification defines the expected behavior, the plan must pin a
+[provider capture](../concepts#evidence).
+
+SPECTRE still checks that records, evidence, local references and target paths stay inside the
+installation. Record formats, human decisions and batch stopping rules are unchanged.
+
+## 1.0.0
 
 The first public release.
 
@@ -32,7 +42,7 @@ The first public release.
   changed afterwards.
 - **Tools.** A program you run, such as a CLI or a local page, can show status, run checks and
   record your decisions using the same files and rules.
-- **Selective runtime.** Installation extracts 25 rule modules. Each operation loads only its own
+- **Selective runtime.** Installation extracts the rule modules. Each operation loads only its own
   dependencies; queue and checkpoint rules and archive-history rules load only when a request needs
   them.
 - **One versioned protocol.** Files carry no schema versions of their own. Live files follow the

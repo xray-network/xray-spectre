@@ -1,6 +1,6 @@
 # Versioning
 
-XRAY/Spectre 1.0.0 is the current protocol. Only the latest protocol is published, at
+XRAY/Spectre 1.0.1 is the current protocol. Only the latest protocol is published, at
 `/developers/xray-spectre/SPECTRE-PROTOCOL.md`; earlier versions are not kept. `Protocol-Version` is a label for
 people, and the protocol may be updated under the same version. The protocol's SHA-256 identifies
 its exact bytes. Each installation keeps its installed bytes until it is explicitly upgraded.
@@ -16,7 +16,7 @@ templates, and an upgrade brings them to the latest. Archived records are never 
 <summary><span class="spectre-fields__name">Protocol</span><code>runtime/SPECTRE-PROTOCOL.md</code></summary>
 <ul>
 <li><code>Protocol-ID</code> — always <code>xray/spectre</code>.</li>
-<li><code>Protocol-Version</code> — the version label, currently <code>1.0.0</code>.</li>
+<li><code>Protocol-Version</code> — the version label, currently <code>1.0.1</code>.</li>
 </ul>
 <p>The file's SHA-256 identifies the exact installed bytes; it is computed, not stored in the file.</p>
 </details>

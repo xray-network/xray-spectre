@@ -99,7 +99,7 @@ rewrites their format, never their artifacts.
 
 `protocol/SPECTRE-PROTOCOL.md` is the only source; it carries `Protocol-ID` and `Protocol-Version`,
 and earlier versions are not kept. The wiki build publishes it as `/developers/xray-spectre/SPECTRE-PROTOCOL.md`.
-The protocol's marked sections define all 25 runtime modules and three canonical templates; adopters
+The protocol's marked sections define all 23 runtime modules and three canonical templates; adopters
 extract them verbatim, never maintain independent summaries. Protocol enhancements are planned
 and tracked through this repository’s SPECTRE records.
 

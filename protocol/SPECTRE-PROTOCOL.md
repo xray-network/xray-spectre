@@ -2,7 +2,7 @@
 
 Protocol-ID: xray/spectre
 
-Protocol-Version: 1.0.0
+Protocol-Version: 1.0.1
 
 Evidence-backed implementation tracking for humans and coding agents.
 
@@ -674,20 +674,19 @@ next capture follows its highest live or archived capture.
 
 ### Installation boundary
 
-The installation root is the folder that holds `.agents/spectre/` (§2). Every local reference in a
-record, ledger, or provider file stays inside that root. Official upstream URLs are provenance,
-not local filesystem references. Active normative inputs must resolve; historical source locations
-may be stale under the source-reference rules below. A reference that leaves it,
-such as `../other-project/...`, an absolute path, or a symbolic link pointing outside, is invalid
-even when the target exists, including another installation in the same repository. A nested
-installation's folder belongs to it alone: the outer installation's targets and references never
-enter it. Check this whenever a record is written.
+The installation root is the folder that holds `.agents/spectre/` (§2). The boundary applies to
+SPECTRE records, ledgers, provider files, captured evidence, their local references and target paths.
+Keep these inside the installation. The project governs how it builds, runs and tests its software.
 
-Anything an implementation uses from another project, including a sibling project in the same
-monorepo, enters as provider evidence: a numbered capture in this installation's `providers/`,
-like any upstream source. Capture the other project's published interface, such as its README,
-exported types, and package version or commit, never its SPECTRE records. A plan names the capture
-it relies on instead of requiring another project's result to be `ACCEPTED`.
+Check containment whenever a record is written. Reject absolute paths, traversal outside the root
+and symbolic links that resolve outside it, even when the destination exists. A nested
+installation's folder belongs to it alone. The outer installation's targets and references never
+enter it. Official upstream URLs identify provenance. Active normative inputs must resolve.
+Historical source locations may be stale under the source-reference rules below.
+
+When material from another project defines required behavior or acceptance criteria (§6), pin
+a numbered provider capture in this installation. Capture the relevant upstream interface or
+specification and its provenance. Never use another installation's SPECTRE records as evidence.
 <!-- /spectre:runtime -->
 
 <!-- spectre:runtime references.md -->
@@ -957,8 +956,10 @@ Every instruction declares exactly one evidence mode:
 | `HYBRID` | Provider evidence and `ACCEPTED` implementation results. |
 | `LOCAL` | Repository requirements and owned source only. |
 
-Every normative input must be an explicit row in the instruction's input table. Input kinds are
-`PROVIDER`, `IMPLEMENTATION_RESULT`, and `LOCAL`.
+A normative input defines what the implementation must do or how to judge its correctness.
+Declare every such input in the instruction's input table as `PROVIDER`, `IMPLEMENTATION_RESULT`
+or `LOCAL`. Using a dependency to build, run or test the project does not by itself make that
+dependency a normative input. Record observed validation outcomes in the result.
 
 - A derived input is valid only while its decision row, live or archived, is `ACCEPTED` and the
   linked result matches the implementation ID. Archiving never revokes acceptance or requires
@@ -966,9 +967,9 @@ Every normative input must be an explicit row in the instruction's input table. 
 - A provider input names an immutable numbered snapshot using the pin format and resolution rules
   in `providers.md`. A provider root, latest alias, branch, tag or `HEAD` alone is not an input pin.
 - A local input names an exact tracked path, requirement, decision, or human-approved statement.
-- Every input resolves inside the installation boundary (§3). A derived input is a result of this
-  installation; anything from another project, including a sibling in the same monorepo, is a
-  provider input.
+- Every normative input resolves inside the installation boundary (§3). Derived inputs use
+  accepted results from this installation. External material used as a normative input requires
+  a pinned provider capture, including when it comes from a sibling project.
 - An accepted result exports a semantic contract. It does not authorize copying source, private
   internals, dependencies, licenses, or nominal types from another target.
 - Do not silently fetch, refresh, substitute, or broaden a declared input during implementation.
@@ -2203,13 +2204,15 @@ Checks below are split between this module (records/references/operations), vali
 
 **References and targets**
 
-16. Boundary: local references and active target paths remain inside the installation, including
-    realpath/symlink containment. External official provenance URLs are not local input pointers.
+16. Boundary: verify containment of SPECTRE records, ledgers, provider files, captured evidence,
+    their local references and active target paths (§3). Resolve symbolic links before checking
+    containment. Exclude official provenance URLs from local path checks.
 17. Resolution: links in `SPECTRE.md` and every `ARCHIVE.md` resolve to existing files; record-to-record references resolve
     by qualified ID through the ledgers. Historical source locations may be stale; missing normative evidence blocks its
     consumer. Never guess replacement evidence or use log text as an input redirect.
-18. Dependencies: DERIVED/HYBRID consume accepted results of this installation, preserving identity
-    and decision through archiving. Other projects enter through provider captures of their interfaces.
+18. Evidence: DERIVED/HYBRID consume accepted results of this installation, preserving identity
+    and decision through archiving. Require provider captures only for external material used as
+    a normative input (§6).
 19. Target ownership/moves: ACTIVE paths exist (a new project's path once any of its records reaches
     REVIEW), target IDs are stable, ownership does not overlap
     except repository governance, RETIRED targets have no live rows and retain identity/last path.
